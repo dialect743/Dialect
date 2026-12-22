@@ -15,11 +15,9 @@ from typing import Any
 
 import soundfile as sf
 import torch
-import os
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -701,9 +699,3 @@ async def record_dataset_clip(
         },
         "stats": get_dataset_stats(db),
     }
-
-
-# Optional same-origin static frontend serving (used in Hugging Face Spaces Docker)
-_FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
-if os.getenv("SERVE_FRONTEND", "false").lower() == "true" and _FRONTEND_DIST.exists():
-    app.mount("/", StaticFiles(directory=str(_FRONTEND_DIST), html=True), name="frontend")
