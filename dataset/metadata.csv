@@ -1,0 +1,4 @@
+audio_path,speaker_id,dialect,verbatim_text,standard_text
+dataset/audio/malabar_001.wav,spk_malabar_01,malabar,ഇയ്യ് എവടാ പോണ്?,നീ എവിടെയാണ് പോകുന്നത്?
+dataset/audio/thrissur_001.wav,spk_thrissur_01,thrissur,എന്തൂട്ടാ ഗഡീ വിശേഷം?,എന്താണ് സുഹൃത്തേ വിശേഷം?
+dataset/audio/travancore_001.wav,spk_travancore_01,travancore,അവിടെ എന്തോന്ന് പറ്റി?,അവിടെ എന്താണ് സംഭവിച്ചത്?

@@ -1,0 +1,35 @@
+{
+  "valid": true,
+  "total_rows": 3,
+  "sample_rates": [
+    48000
+  ],
+  "duration_stats_sec": {
+    "min": 2.94,
+    "max": 4.07,
+    "avg": 3.41
+  },
+  "per_dialect": {
+    "malabar": {
+      "clips": 1,
+      "unique_speakers": 1,
+      "total_minutes": 0.05
+    },
+    "thrissur": {
+      "clips": 1,
+      "unique_speakers": 1,
+      "total_minutes": 0.07
+    },
+    "travancore": {
+      "clips": 1,
+      "unique_speakers": 1,
+      "total_minutes": 0.05
+    }
+  },
+  "critical_errors": [],
+  "warnings": [
+    "Dialect 'malabar' has only 1 unique speaker(s) (< 5); risk of speaker overfitting.",
+    "Dialect 'thrissur' has only 1 unique speaker(s) (< 5); risk of speaker overfitting.",
+    "Dialect 'travancore' has only 1 unique speaker(s) (< 5); risk of speaker overfitting."
+  ]
+}

@@ -1,0 +1,43 @@
+# Python & Virtual Environments
+backend/.venv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node & Frontend Build
+frontend/node_modules/
+frontend/dist/
+
+# Environment & Local Database
+.env
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime Storage (keep .gitkeep & eval reports)
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/conditioned/*
+storage/synthesized/*
+!storage/synthesized/.gitkeep
+storage/outputs/*
+storage/tmp_test/*
+storage/*.zip
+
+# Dataset Caches & Processed Copies
+dataset/processed_audio/
+dataset/processed_metadata.csv
+dataset/lid_embeddings_cache/
+
+# Large Trained Model Weights (>100 MB) & Backups
+model_repository/**/*.pt
+model_repository/**/*.safetensors
+model_repository/**/*.bin
+model_repository/_backups/
+!model_repository/**/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db

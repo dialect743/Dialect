@@ -1,0 +1,20 @@
+{
+  "dialect": "travancore",
+  "base_model_id": "sajilck/whisper-small-malayalam-v2",
+  "r": 32,
+  "lora_alpha": 64,
+  "target_modules": [
+    "model.encoder.layers.6.self_attn.q_proj",
+    "model.encoder.layers.6.self_attn.v_proj",
+    "model.encoder.layers.7.self_attn.q_proj",
+    "model.encoder.layers.7.self_attn.v_proj",
+    "model.encoder.layers.8.self_attn.q_proj",
+    "model.encoder.layers.8.self_attn.v_proj",
+    "model.encoder.layers.9.self_attn.q_proj",
+    "model.encoder.layers.9.self_attn.v_proj",
+    "model.encoder.layers.10.self_attn.q_proj",
+    "model.encoder.layers.10.self_attn.v_proj",
+    "model.encoder.layers.11.self_attn.q_proj",
+    "model.encoder.layers.11.self_attn.v_proj"
+  ]
+}

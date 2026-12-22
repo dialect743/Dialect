@@ -1,0 +1,67 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - USE_CELERY=true
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - LOW_VRAM_MODE=true
+      - ASR_BACKBONE_MODEL_ID=sajilck/whisper-small-malayalam-v2
+      - LORA_ADAPTERS_DIR=/app/model_repository/lora_adapters
+      - TTS_ENGINE=mms_vits
+      - TTS_MODEL_ID=facebook/mms-tts-mal
+    volumes:
+      - ./model_repository:/app/model_repository
+      - ./storage:/app/storage
+      - ./dataset:/app/dataset
+    depends_on:
+      - redis
+
+  celery-worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: celery -A app.celery_app worker --loglevel=info --concurrency=1
+    environment:
+      - USE_CELERY=true
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - LOW_VRAM_MODE=true
+      - ASR_BACKBONE_MODEL_ID=sajilck/whisper-small-malayalam-v2
+      - LORA_ADAPTERS_DIR=/app/model_repository/lora_adapters
+      - TTS_ENGINE=mms_vits
+      - TTS_MODEL_ID=facebook/mms-tts-mal
+    volumes:
+      - ./model_repository:/app/model_repository
+      - ./storage:/app/storage
+      - ./dataset:/app/dataset
+    depends_on:
+      - redis
+    # Uncomment on NVIDIA GPU hosts:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
